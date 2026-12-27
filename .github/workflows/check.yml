@@ -1,0 +1,18 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest  # Inventor itself is not there, so only the offline tests run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest
+      - run: npx --yes @anthropic-ai/mcpb pack . inventor-mcp.mcpb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventor-mcp
+          path: inventor-mcp.mcpb

@@ -1,0 +1,512 @@
+{
+  "manifest_version": "0.4",
+  "name": "inventor-mcp",
+  "display_name": "Autodesk Inventor (community)",
+  "version": "0.1.0",
+  "description": "Lets Claude model, measure, assemble, draw and export in the Autodesk Inventor on your computer.",
+  "long_description": "Drives the Inventor that is open on your PC through its own API: parts, sheet metal, assemblies, drawings, exports and pictures. Every change is one undo step and is rolled back when it fails. Not made or endorsed by Autodesk.",
+  "author": {
+    "name": "Syed Imtiaz Ali Shah"
+  },
+  "license": "MIT",
+  "keywords": [
+    "autodesk",
+    "inventor",
+    "cad"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/inventor_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--no-dev",
+        "inventor-mcp",
+        "${user_config.allowed_folders}"
+      ],
+      "env": {
+        "INVENTOR_MCP_ALLOW_ILOGIC": "${user_config.allow_ilogic}"
+      }
+    }
+  },
+  "user_config": {
+    "allowed_folders": {
+      "type": "directory",
+      "title": "Folders Claude may write to",
+      "description": "Models, exports and pictures can only be saved inside these folders. Inventor files anywhere can still be opened.",
+      "multiple": true,
+      "required": true,
+      "default": [
+        "${HOME}/Documents"
+      ]
+    },
+    "allow_ilogic": {
+      "type": "boolean",
+      "title": "Allow iLogic",
+      "description": "Lets Claude write and run iLogic rules. A rule is a program and can do anything on this computer, so leave this off unless you need it.",
+      "required": false,
+      "default": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "tools": [
+    {
+      "name": "status",
+      "description": "Inventor version, active document, project, active command and this connector's settings"
+    },
+    {
+      "name": "launch_inventor",
+      "description": "Start Inventor when it is not running, or attach to the running one"
+    },
+    {
+      "name": "get_job",
+      "description": "Progress or result of a call that was still running"
+    },
+    {
+      "name": "list_jobs",
+      "description": "Recent calls with their state and duration"
+    },
+    {
+      "name": "cancel_job",
+      "description": "Cancel a job that has not started"
+    },
+    {
+      "name": "list_dialogs",
+      "description": "Dialogs Inventor is showing now, with their text and buttons"
+    },
+    {
+      "name": "answer_dialog",
+      "description": "Press a button on an Inventor dialog by its caption, or close the dialog when no button is given"
+    },
+    {
+      "name": "undo",
+      "description": "Undo the last steps in a document"
+    },
+    {
+      "name": "redo",
+      "description": "Redo steps that were just undone"
+    },
+    {
+      "name": "search_commands",
+      "description": "Find Inventor ribbon commands by name, for use with run_command"
+    },
+    {
+      "name": "run_command",
+      "description": "Start an Inventor ribbon command by its internal name, as if its button had been pressed"
+    },
+    {
+      "name": "list_documents",
+      "description": "Documents open in Inventor"
+    },
+    {
+      "name": "open_document",
+      "description": "Open an Inventor file, or a STEP, IGES, SAT or other CAD file that Inventor can translate"
+    },
+    {
+      "name": "new_document",
+      "description": "Create a part, sheet_metal, assembly, drawing or presentation, and save it when a path is given"
+    },
+    {
+      "name": "activate_document",
+      "description": "Bring an open document to the front, opening a window for it if it has none"
+    },
+    {
+      "name": "save_document",
+      "description": "Save a document in place"
+    },
+    {
+      "name": "save_document_as",
+      "description": "Save under a new name"
+    },
+    {
+      "name": "close_document",
+      "description": "Close a document"
+    },
+    {
+      "name": "backup_document",
+      "description": "Copy a saved document, and the files next to or under it that it uses, into a new dated folder"
+    },
+    {
+      "name": "document_info",
+      "description": "What a document contains: bodies, sketches, features or components, size, units and anything broken"
+    },
+    {
+      "name": "update_document",
+      "description": "Recompute what is out of date, or everything with rebuild_all, and report anything broken"
+    },
+    {
+      "name": "list_references",
+      "description": "Files a document uses, and any that Inventor could not find"
+    },
+    {
+      "name": "replace_reference",
+      "description": "Make a document use another file in place of one it references"
+    },
+    {
+      "name": "get_iproperties",
+      "description": "iProperties of a document, grouped as summary, document, design and custom"
+    },
+    {
+      "name": "set_iproperties",
+      "description": "Set iProperties by name, for example {\"Part Number\": \"EC-02\", \"Description\": \"End cap\"}"
+    },
+    {
+      "name": "list_parameters",
+      "description": "Parameters of a part or assembly"
+    },
+    {
+      "name": "set_parameters",
+      "description": "Change parameters, then update the model"
+    },
+    {
+      "name": "add_parameter",
+      "description": "Add a user parameter, for example name=\"width\", expression=\"40 mm\""
+    },
+    {
+      "name": "mass_properties",
+      "description": "Mass, volume, area, centre of mass and inertia of a document, or of one component of an assembly"
+    },
+    {
+      "name": "search_assets",
+      "description": "Find materials or appearances in Inventor's libraries"
+    },
+    {
+      "name": "set_material",
+      "description": "Give a part a material from Inventor's libraries by exact name, such as \"Aluminum 6061\""
+    },
+    {
+      "name": "set_appearance",
+      "description": "Colour a part, body, face, feature or component"
+    },
+    {
+      "name": "import_cad",
+      "description": "Import a STEP, IGES, SAT, Parasolid or similar file into the part as solid bodies, with its colours"
+    },
+    {
+      "name": "create_sketch",
+      "description": "Start a sketch on a plane or flat face, optionally offset from it"
+    },
+    {
+      "name": "draw",
+      "description": "Add geometry to a sketch"
+    },
+    {
+      "name": "project_geometry",
+      "description": "Project edges, work features or points onto a sketch, so that the sketch follows the model"
+    },
+    {
+      "name": "add_dimension",
+      "description": "Add a driving dimension and set its value (mm, degrees or an expression)"
+    },
+    {
+      "name": "add_sketch_constraint",
+      "description": "Add a geometric constraint between sketch entities"
+    },
+    {
+      "name": "sketch_info",
+      "description": "Everything in a sketch, with references and sketch coordinates, plus its dimensions"
+    },
+    {
+      "name": "add_work_plane",
+      "description": "Add a work plane"
+    },
+    {
+      "name": "add_work_axis",
+      "description": "Add a work axis"
+    },
+    {
+      "name": "add_work_point",
+      "description": "Add a work point"
+    },
+    {
+      "name": "set_visibility",
+      "description": "Show or hide work features, sketches, bodies or components"
+    },
+    {
+      "name": "extrude",
+      "description": "Extrude every closed region of a sketch; a region inside another becomes a hole"
+    },
+    {
+      "name": "revolve",
+      "description": "Revolve a sketch around an axis: \"Z Axis\", an edge, or a sketch line such as \"Sketch1/Line:1\""
+    },
+    {
+      "name": "hole",
+      "description": "Make holes at every hole centre point of a sketch (draw points with \"hole_center\": true)"
+    },
+    {
+      "name": "fillet",
+      "description": "Round edges"
+    },
+    {
+      "name": "chamfer",
+      "description": "Bevel edges by a distance, by distance and angle, or by two distances"
+    },
+    {
+      "name": "shell",
+      "description": "Hollow a body, leaving the given faces open"
+    },
+    {
+      "name": "draft",
+      "description": "Taper faces about the line where they meet a fixed plane or flat face, for moulding"
+    },
+    {
+      "name": "sweep",
+      "description": "Sweep a sketch along a path"
+    },
+    {
+      "name": "loft",
+      "description": "Blend through two or more sketches in order"
+    },
+    {
+      "name": "coil",
+      "description": "Coil a sketch around an axis, for springs and augers"
+    },
+    {
+      "name": "thread",
+      "description": "Mark a round face as threaded, as drawings and hole tables expect"
+    },
+    {
+      "name": "modelled_thread",
+      "description": "Cut a real 60 degree helical thread along the whole of a round face, for 3D printing, machining or renders"
+    },
+    {
+      "name": "rectangular_pattern",
+      "description": "Repeat features in a row or grid along edges or axes"
+    },
+    {
+      "name": "circular_pattern",
+      "description": "Repeat features around an axis, spread evenly over total_angle"
+    },
+    {
+      "name": "mirror",
+      "description": "Mirror features across a plane or flat face"
+    },
+    {
+      "name": "combine",
+      "description": "Join, cut or intersect solid bodies in one part"
+    },
+    {
+      "name": "split",
+      "description": "Split with a plane, face or sketch"
+    },
+    {
+      "name": "thicken",
+      "description": "Add or remove material over faces by a thickness"
+    },
+    {
+      "name": "delete_faces",
+      "description": "Remove faces and let the neighbours close the gap; useful for cleaning up imported models"
+    },
+    {
+      "name": "emboss",
+      "description": "Raise or cut sketch shapes or text on a surface"
+    },
+    {
+      "name": "list_features",
+      "description": "Features of a part, or of an assembly, in order, with their type, state and parameters"
+    },
+    {
+      "name": "edit_feature",
+      "description": "Rename, suppress or unsuppress a feature"
+    },
+    {
+      "name": "delete",
+      "description": "Delete features, sketches, work features, components or constraints by name"
+    },
+    {
+      "name": "sheet_metal_face",
+      "description": "Make a flat sheet from a sketch"
+    },
+    {
+      "name": "sheet_metal_flange",
+      "description": "Bend up a flange along straight edges of a sheet"
+    },
+    {
+      "name": "flat_pattern",
+      "description": "Unfold a sheet metal part and give the flat size"
+    },
+    {
+      "name": "find_faces",
+      "description": "List faces with their references, sizes and positions"
+    },
+    {
+      "name": "find_edges",
+      "description": "List edges with their references, lengths and positions"
+    },
+    {
+      "name": "list_bodies",
+      "description": "Solid and surface bodies with their size and volume"
+    },
+    {
+      "name": "measure",
+      "description": "Smallest distance or the angle between two things: faces, edges, bodies, work features or components"
+    },
+    {
+      "name": "get_selection",
+      "description": "What the person has selected in Inventor, so that they can point at things"
+    },
+    {
+      "name": "select",
+      "description": "Highlight things in Inventor's window, to show the person what is meant"
+    },
+    {
+      "name": "list_components",
+      "description": "Components of an assembly with file, position (mm), rotation (degrees about X, Y, Z) and size"
+    },
+    {
+      "name": "place_component",
+      "description": "Put a part or assembly file into the assembly"
+    },
+    {
+      "name": "move_component",
+      "description": "Move or turn a component, to an absolute place or by an amount when relative is true"
+    },
+    {
+      "name": "edit_component",
+      "description": "Rename, ground, hide, suppress or replace a component, or set its opacity (0-1) and BOM structure"
+    },
+    {
+      "name": "add_constraint",
+      "description": "Constrain two components"
+    },
+    {
+      "name": "add_joint",
+      "description": "Join two components at the centres of faces or round edges"
+    },
+    {
+      "name": "list_constraints",
+      "description": "Constraints and joints with the components they tie together and whether they hold"
+    },
+    {
+      "name": "pattern_components",
+      "description": "Repeat components"
+    },
+    {
+      "name": "check_interference",
+      "description": "Find components that overlap: within set1, or between set1 and set2"
+    },
+    {
+      "name": "clearance_report",
+      "description": "Pairs of components closer together than below_mm, smallest gap first"
+    },
+    {
+      "name": "degrees_of_freedom",
+      "description": "How a component can still move: free translations and rotations with their directions"
+    },
+    {
+      "name": "bill_of_materials",
+      "description": "The bill of materials with quantities"
+    },
+    {
+      "name": "design_view",
+      "description": "List, activate or save design views (which components are shown, and their colours)"
+    },
+    {
+      "name": "drawing_info",
+      "description": "Sheets of a drawing with size, views and annotation counts"
+    },
+    {
+      "name": "edit_sheet",
+      "description": "Resize or rename a sheet, or add one with new=true"
+    },
+    {
+      "name": "add_base_view",
+      "description": "Place a view of a part or assembly file"
+    },
+    {
+      "name": "add_projected_view",
+      "description": "Project a view from another"
+    },
+    {
+      "name": "add_section_view",
+      "description": "Cut a section through a view"
+    },
+    {
+      "name": "add_detail_view",
+      "description": "Enlarge a round area of a view"
+    },
+    {
+      "name": "edit_view",
+      "description": "Move, rescale, rename, label or delete a drawing view"
+    },
+    {
+      "name": "view_curves",
+      "description": "Numbered curves of a view, for add_drawing_dimension, with their positions on the sheet in mm"
+    },
+    {
+      "name": "add_drawing_dimension",
+      "description": "Add a dimension"
+    },
+    {
+      "name": "retrieve_dimensions",
+      "description": "Show the model's own sketch and feature dimensions on a view"
+    },
+    {
+      "name": "add_center_marks",
+      "description": "Add automatic centre marks and centre lines for holes, round parts and fillets to a view"
+    },
+    {
+      "name": "add_note",
+      "description": "Put a text note on a sheet"
+    },
+    {
+      "name": "add_parts_list",
+      "description": "Add a parts list for the model in a view"
+    },
+    {
+      "name": "add_hole_table",
+      "description": "Add a table of the holes in a view"
+    },
+    {
+      "name": "screenshot",
+      "description": "Take a picture of a document and return it"
+    },
+    {
+      "name": "export_file",
+      "description": "Export to the format of the file extension"
+    },
+    {
+      "name": "api_search",
+      "description": "Search Inventor's own API definition for object types, members and constants, such as \"Boundary\" or \"kSection\""
+    },
+    {
+      "name": "api_describe",
+      "description": "List the members of an API type (\"HoleFeatures\"), an enum (\"DisplayModeEnum\"), or a live object"
+    },
+    {
+      "name": "run_api_script",
+      "description": "Run a short script against the Inventor API, for anything without its own tool"
+    },
+    {
+      "name": "list_rules",
+      "description": "iLogic rules stored in a document"
+    },
+    {
+      "name": "run_rule",
+      "description": "Run an iLogic rule from the document, or an external rule file by name or full path"
+    },
+    {
+      "name": "set_rule",
+      "description": "Create or replace an iLogic rule in a document"
+    },
+    {
+      "name": "write_rule_file",
+      "description": "Save iLogic code as an external rule (.iLogicVb or .vb) in an allowed folder"
+    },
+    {
+      "name": "delete_rule",
+      "description": "Remove an iLogic rule from a document"
+    }
+  ]
+}
